@@ -75,12 +75,16 @@ public class NodesController {
 		super();
 		this.collector = nodesCollector.getCollector();
 		this.nodeName = nodeName;
-		if (nodeName == null) {
-			this.lastJavaInformationsList = new ArrayList<>(
-					nodesCollector.getLastJavaInformationsList().values());
+		final Map<String, JavaInformations> lastJavaInformationsByName = nodesCollector
+				.getLastJavaInformationsList();
+		if (lastJavaInformationsByName == null) {
+			// nothing was collected yet, when the periodic monitoring of nodes is disabled
+			this.lastJavaInformationsList = Collections.singletonList(null);
+		} else if (nodeName == null) {
+			this.lastJavaInformationsList = new ArrayList<>(lastJavaInformationsByName.values());
 		} else {
 			this.lastJavaInformationsList = Collections
-					.singletonList(nodesCollector.getLastJavaInformationsList().get(nodeName));
+					.singletonList(lastJavaInformationsByName.get(nodeName));
 		}
 	}
 
